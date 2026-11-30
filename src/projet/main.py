@@ -1,11 +1,16 @@
+<<<<<<< HEAD
 
 
 
 
 
+=======
+from math import isqrt
+>>>>>>> refs/remotes/origin/master
 import random
 import time
 from math import isqrt
+
 
 '''
 
@@ -98,7 +103,7 @@ def Premier_Fermat(n, k, puiss=puissance_mod):
         if puiss(a, n - 1, n) != 1:
             return False
     return True
-
+'''
 # Test temps fermat q10)
 def test_temps_fermat(n, k1=10, k2=100):
   """Mesure le temps d'exécution de Premier_Fermat pour deux valeurs de k."""
@@ -133,7 +138,7 @@ proportion = faux_positifs / essais
 #print(f"Faux positifs : {faux_positifs} / {essais}")
 #print(f"Proportion : {proportion:.4f} (soit {proportion * 100:.2f} %)")
 
-
+'''
 def decomposer(n):
     if n < 5 or n % 2 == 0:
         raise ValueError("n doit etre >= 5 et impair")
@@ -197,28 +202,48 @@ print(f"Fermat, 561, k=10       : {fpf} / {essais} faux positifs")
 
 
 # ~/Documents/but/s102/projet master*❯ uv run src/projet/main.py
+<<<<<<< HEAD
+=======
+# Faux positifs : 898 / 1000
+# Proportion : 0.8980 (soit 89.80 %)
+>>>>>>> refs/remotes/origin/master
 # False
 # Miller-Rabin, 561, k=10 : 0 / 1000 faux positifs
 # Miller-Rabin, 561, k=1  : 10 / 1000 (1.0%)
 # Fermat, 561, k=10       : 3 / 1000 faux positifs
 # ~/Documents/but/s102/projet master*❯ uv run src/projet/main.py
+<<<<<<< HEAD
+=======
+# Faux positifs : 924 / 1000
+# Proportion : 0.9240 (soit 92.40 %)
+>>>>>>> refs/remotes/origin/master
 # False
 # Miller-Rabin, 561, k=10 : 0 / 1000 faux positifs
 # Miller-Rabin, 561, k=1  : 20 / 1000 (2.0%)
 # Fermat, 561, k=10       : 3 / 1000 faux positifs
+<<<<<<< HEAD
 
 
 
+=======
+#
+#
+>>>>>>> refs/remotes/origin/master
 # Q15
 # fonction generer_premier(nbc, k):
 #     répéter :
 #         n ← entier aléatoire entre 10^(nbc-1) et 10^nbc - 1
 #         si n est pair : n ← n + 1
 #         si Premier_Miller_Rabin(n, k) : renvoyer n
+<<<<<<< HEAD
+=======
+#
+>>>>>>> refs/remotes/origin/master
 
 # Q16
 def generer_premier(nbc, k):
     borne_min = 10 ** (nbc - 1)
+<<<<<<< HEAD
     borne_max = 10**nbc - 1
     essais = 0
     while True:
@@ -402,3 +427,25 @@ def comparer_filtrage(nbc, k=10, nb_generations=5):
 
 
 comparer_filtrage(600, k=10, nb_generations=5)
+=======
+    borne_max = 10 ** nbc - 1
+
+
+    while True:
+     n = random.randint(borne_min, borne_max)
+
+     if n % 2 == 0:
+         n += 1 # Transforme le chiffre pair en impair pour miller-rabin
+
+     if Premier_Miller_Rabin(n, k):
+        return n
+
+
+def generer_premier1(nbc, k=10):
+    while True:
+        n = random.randint(10 ** (nbc - 1), 10 ** nbc - 1)
+        if n % 2 == 0:
+            n += 1
+        if Premier_Miller_Rabin_naif(n, k):
+            return n
+>>>>>>> refs/remotes/origin/master
