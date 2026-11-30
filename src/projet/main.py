@@ -1,8 +1,7 @@
-from itertools import filterfalse
 from math import isqrt
-from operator import truediv
 import random
 import time
+
 
 '''
 
@@ -93,7 +92,7 @@ def Premier_Fermat(n, k, puiss=puissance_mod):
         if puiss(a, n - 1, n) != 1:
             return False
     return True
-
+'''
 # Test temps fermat q10)
 def test_temps_fermat(n, k1=10, k2=100):
   """Mesure le temps d'exécution de Premier_Fermat pour deux valeurs de k."""
@@ -130,7 +129,7 @@ print(f"Faux positifs : {faux_positifs} / {essais}")
 print(f"Proportion : {proportion:.4f} (soit {proportion * 100:.2f} %)")
 
 
-
+'''
 def decomposer(n):
     # " écrire n ´ 1 sous la forme 2s ¨ d avec s ě 1 et d impair"
     if n < 5 or n % 2 == 0:
@@ -144,6 +143,7 @@ def decomposer(n):
     return (s, d)
 
 def Premier_Miller_Rabin(n, k):
+    #Q13
     if n < 2:
         return False
     if n < 4:
@@ -166,3 +166,72 @@ def Premier_Miller_Rabin(n, k):
             if not trouve:
                 return False
     return True
+
+
+
+'''
+print(Premier_Miller_Rabin(561, 1000))
+
+essais = 1000
+
+# Q14 : 561 avec k = 10
+fp = sum(Premier_Miller_Rabin(561, 10) for _ in range(essais))
+print(f"Miller-Rabin, 561, k=10 : {fp} / {essais} faux positifs")
+
+# Un seul tour : l'erreur doit rester inférieure à 1/4
+fp1 = sum(Premier_Miller_Rabin(561, 1) for _ in range(essais))
+print(f"Miller-Rabin, 561, k=1  : {fp1} / {essais} ({fp1 / essais:.1%})")
+
+# Pour comparer avec Fermat
+fpf = sum(Premier_Fermat(561, 10) for _ in range(essais))
+print(f"Fermat, 561, k=10       : {fpf} / {essais} faux positifs")
+'''
+
+
+# ~/Documents/but/s102/projet master*❯ uv run src/projet/main.py
+# Faux positifs : 898 / 1000
+# Proportion : 0.8980 (soit 89.80 %)
+# False
+# Miller-Rabin, 561, k=10 : 0 / 1000 faux positifs
+# Miller-Rabin, 561, k=1  : 10 / 1000 (1.0%)
+# Fermat, 561, k=10       : 3 / 1000 faux positifs
+# ~/Documents/but/s102/projet master*❯ uv run src/projet/main.py
+# Faux positifs : 924 / 1000
+# Proportion : 0.9240 (soit 92.40 %)
+# False
+# Miller-Rabin, 561, k=10 : 0 / 1000 faux positifs
+# Miller-Rabin, 561, k=1  : 20 / 1000 (2.0%)
+# Fermat, 561, k=10       : 3 / 1000 faux positifs
+#
+#
+# Q15
+# fonction generer_premier(nbc, k):
+#     répéter :
+#         n ← entier aléatoire entre 10^(nbc-1) et 10^nbc - 1
+#         si n est pair : n ← n + 1
+#         si Premier_Miller_Rabin(n, k) : renvoyer n
+#
+
+# Q16
+def generer_premier(nbc, k):
+    borne_min = 10 ** (nbc - 1)
+    borne_max = 10 ** nbc - 1
+
+
+    while True:
+     n = random.randint(borne_min, borne_max)
+
+     if n % 2 == 0:
+         n += 1 # Transforme le chiffre pair en impair pour miller-rabin
+
+     if Premier_Miller_Rabin(n, k):
+        return n
+
+
+def generer_premier1(nbc, k=10):
+    while True:
+        n = random.randint(10 ** (nbc - 1), 10 ** nbc - 1)
+        if n % 2 == 0:
+            n += 1
+        if Premier_Miller_Rabin_naif(n, k):
+            return n
