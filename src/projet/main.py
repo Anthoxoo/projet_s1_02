@@ -1,4 +1,6 @@
+from itertools import filterfalse
 from math import isqrt
+from operator import truediv
 import random
 import time
 
@@ -130,6 +132,7 @@ print(f"Proportion : {proportion:.4f} (soit {proportion * 100:.2f} %)")
 
 
 def decomposer(n):
+    # " écrire n ´ 1 sous la forme 2s ¨ d avec s ě 1 et d impair"
     if n < 5 or n % 2 == 0:
         raise ValueError("n doit etre >= 5 et impair")
     d = n - 1
@@ -141,8 +144,25 @@ def decomposer(n):
     return (s, d)
 
 def Premier_Miller_Rabin(n, k):
+    if n < 2:
+        return False
+    if n < 4:
+        return True
+    if n % 2 == 0:
+        return False
+    if n == 5:
+        return True
+
     s,d = decomposer(n)
     for _ in range(k):
         a = random.randint(2, n - 2)
         x = puissance_mod(a, d, n)
-        # Finir fonction.
+        if not (x == 1 or x == n - 1):
+            trouve = False
+            for _ in range(s - 1):
+                x = (x * x) % n
+                if x == n - 1:
+                    trouve = True
+            if not trouve:
+                return False
+    return True
